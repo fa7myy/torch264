@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 216" width="940" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">H.264 inference in torch264</title>
+  <desc id="desc">FX traces a model. The compiler schedules integer operations into H.264 pictures. A decoder produces maps. Four luma positions and two chroma samples hold data from six different images.</desc>
+  <rect width="940" height="216" rx="15" fill="#101b2d"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <g fill="#192c43" stroke="#38516c">
+      <rect x="22" y="23" width="188" height="70" rx="10"/>
+      <rect x="256" y="23" width="189" height="70" rx="10"/>
+      <rect x="491" y="23" width="194" height="70" rx="10" fill="#113c40" stroke="#45cab3"/>
+      <rect x="731" y="23" width="187" height="70" rx="10"/>
+    </g>
+    <path d="M221 58h23l-7-7m7 7-7 7m219-7h23l-7-7m7 7-7 7m224-7h23l-7-7m7 7-7 7" fill="none" stroke="#77dbce" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#f3f7ff" font-size="17" font-weight="bold">
+      <text x="116" y="52">PyTorch FX</text>
+      <text x="350" y="52">Compiler</text>
+      <text x="588" y="52" fill="#8ff1de">H.264 decoder</text>
+      <text x="825" y="52">Host</text>
+    </g>
+    <g fill="#b9cbe0" font-size="14">
+      <text x="116" y="75">Trace layers</text>
+      <text x="350" y="75">Schedule pictures</text>
+      <text x="588" y="75">Predict and clip</text>
+      <text x="825" y="75">Read class maps</text>
+    </g>
+    <path d="M23 113h894" stroke="#30455e"/>
+    <g text-anchor="start">
+      <text x="28" y="151" font-size="18" font-weight="bold" fill="#f3f7ff">Six images per prediction</text>
+      <text x="28" y="180" font-size="15" fill="#b9cbe0">Each sample in a 4:2:0 cell carries a different image.</text>
+    </g>
+    <g fill="#80dfd1">
+      <rect x="525" y="130" width="32" height="32" rx="5"/>
+      <rect x="561" y="130" width="32" height="32" rx="5"/>
+      <rect x="525" y="166" width="32" height="32" rx="5"/>
+      <rect x="561" y="166" width="32" height="32" rx="5"/>
+      <rect x="690" y="147" width="34" height="34" rx="5" fill="#9ebcfb"/>
+      <rect x="812" y="147" width="34" height="34" rx="5" fill="#ffbe93"/>
+    </g>
+    <g fill="#101b2d" font-size="17" font-weight="bold">
+      <text x="541" y="152">1</text><text x="577" y="152">2</text>
+      <text x="541" y="188">3</text><text x="577" y="188">4</text>
+      <text x="707" y="170">5</text><text x="829" y="170">6</text>
+    </g>
+    <g fill="#e3ebf5" font-size="18">
+      <text x="618" y="170">Y</text><text x="754" y="170">Cb</text><text x="876" y="170">Cr</text>
+    </g>
+  </g>
+</svg>

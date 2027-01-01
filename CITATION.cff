@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If torch264 helps your work, please cite it or link to the repository."
+title: "torch264: Compiling PyTorch networks to video bitstreams"
+type: software
+authors:
+  - name: "torch264 contributors"
+license: MIT
