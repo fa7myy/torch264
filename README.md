@@ -64,4 +64,4 @@ This is an experimental project. Ideas, corrections and pull requests are welcom
 
 Vibe-coded with love.
 
-[Roadmap](ROADMAP.md) · [MIT](LICENSE) · [Credits](THIRD_PARTY.md) · [Cite](CITATION.cff)
+[MIT](LICENSE) · [Credits](THIRD_PARTY.md) · [Cite](CITATION.cff)
