@@ -1,4 +1,4 @@
-"""Compare six independent lanes on a 16-layer network. See THROUGHPUT.md."""
+"""Compare six independent lanes on a 16-layer network. See RESULTS.md."""
 import argparse
 from contextlib import ExitStack
 import json

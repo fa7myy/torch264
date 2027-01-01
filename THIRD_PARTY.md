@@ -12,14 +12,13 @@ their own terms.
   downloads the original archive, verifies its SHA-256, normalizes pixel
   counts by 16 and trains on the official training split.
 * Dmitry Hrybov's [DINO.mp4](https://github.com/dimentary/dino-mp4/tree/85f383ee52c3c075e0fc0847bf01b65906d5f1e6)
-  inspired the six-image layout. The optional [comparison](DINO.md) uses
+  inspired the six-image layout. The optional [comparison](RESULTS.md#dinomp4) uses
   his compiler and runner from a separate checkout. The student was
   distilled from Meta DINOv3. See the [DINOv3 license](https://github.com/dimentary/dino-mp4/blob/85f383ee52c3c075e0fc0847bf01b65906d5f1e6/DINO-LICENSE.md)
   and [media credits](https://github.com/dimentary/dino-mp4/blob/85f383ee52c3c075e0fc0847bf01b65906d5f1e6/CREDITS.md).
   That revision has no separate general code license. No upstream source,
   media, weights or generated model files are included. Check the applicable
   terms before redistributing any of them.
-
 * The optional MobileNetV2 experiment loads [torchvision weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v2.html)
   trained on ImageNet and [scikit-image samples](https://scikit-image.org/docs/stable/api/skimage.data.html).
   Check the model, dataset and individual image terms before reuse.
