@@ -60,4 +60,8 @@ Our optional [DINO.mp4 scheduler](DINO.md) improves on Dmitry Hrybov's
 | Segmentation | 1.403 | 2.515 | 1.79× |
 | All outputs | 0.575 | 1.239 | 2.15× |
 
-[Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [MIT](LICENSE) · [Credits](THIRD_PARTY.md) · [Cite](CITATION.cff)
+This is an experimental project. Ideas, corrections and pull requests are welcome.
+
+Vibe-coded with love.
+
+[Roadmap](ROADMAP.md) · [MIT](LICENSE) · [Credits](THIRD_PARTY.md) · [Cite](CITATION.cff)
