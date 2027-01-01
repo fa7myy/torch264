@@ -3,8 +3,6 @@
 Compile small PyTorch networks into H.264 and H.265 bitstreams.
 The decoder runs convolutions using motion compensation and weighted prediction.
 
-![PyTorch operations become video instructions. Six images share each H.264 prediction using four luma and two chroma samples.](architecture.svg)
-
 ## Try it
 
 Use Python 3.11 to 3.14 and FFmpeg 7 or newer on Linux. CPU PyTorch works.
@@ -30,6 +28,13 @@ All 3,840 values match quantized PyTorch.
 ```
 
 The model misreads the 5. Both decoders reproduce that prediction.
+
+## Compile your own model
+
+The [float converter](DIGITS.md#convert-a-float-checkpoint) accepts `nn.Sequential`
+stacks of stride-one, shape-preserving 1×1 or 3×3 convolutions with ReLU or
+ReLU6. Supply representative inputs for calibration. Pooling, attention and
+strided convolutions are unsupported.
 
 ## Results
 
