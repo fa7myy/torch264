@@ -1,6 +1,6 @@
 # Spatial PyTorch graphs on H.264
 
-[compile_spatial](spatial.py) freezes an integer PyTorch FX graph into a reusable
+[compile_spatial](torch264/spatial.py) freezes an integer PyTorch FX graph into a reusable
 H.264 program. FFmpeg can execute it in software or through Intel VA-API.
 The host packs six independent inputs and reads the outputs. The decoder
 performs the convolutions, signed reductions, scaling and activations.
@@ -14,7 +14,7 @@ validation](DIGITS.md). The example below starts with integer weights.
 
 ```python
 import torch
-from spatial import compile_spatial
+from torch264 import compile_spatial
 from spatial_probe import ResidualCNN, inputs
 
 model = ResidualCNN().eval()
@@ -46,10 +46,15 @@ intermediate pictures can flash rapidly.
 ## Supported graph
 
 * One float32 tensor of integral bytes in NCHW order with batch size six.
-  The output is a float32 CPU tensor of integral bytes with the same batch,
-  height and width. Input and output channel counts may differ.
-* `nn.Conv2d` with 1×1 or 3×3 kernels, stride and dilation one, zero padding
-  of zero or one respectively. Groups and depthwise multipliers are supported.
+  The output is a float32 CPU tensor of integral bytes. See `program.output_shape`.
+* The first operator can downsample if it alone consumes the input.
+  A stride-two 1×1 convolution reads even rows and columns. A stride-two
+  3×3 convolution uses four parity tiles per channel and zero padding for
+  odd dimensions. An unpadded `MaxPool2d(2, 2)` drops unmatched rows and
+  columns. The decoder reduces each window using `max(a,b) = b + clip(a-b,0,255)`.
+* `nn.Conv2d` supports 1×1 and 3×3 kernels with zero padding of zero and one
+  respectively, unit dilation, groups and depthwise multipliers. After the
+  first operator all convolutions use stride one.
   Float32 parameters must contain signed int8 weights and signed int16 biases.
 * Same-shape addition using `+` or `torch.add`. Optional floor division by an
   integer power of two through 256, using `//` or `torch.floor_divide`.
@@ -58,11 +63,10 @@ intermediate pictures can flash rapidly.
   from 1 to 255. Plain `nn.ReLU` requires a provable upper bound of 255.
   Clip after an affine expression before the next convolution or readout.
   In-place activation modules are unsupported.
-* FX must be able to trace the graph. The [automatic converter](quantize.py) handles a narrower set of
-  floating-point sequential networks. Strided convolutions, pooling, arbitrary
-  nonlinearities and attention are unsupported. There is no automatic CPU
-  fallback. The compiler rejects sums whose conservative integer bound exceeds
-  exact float32 precision.
+* The graph must be FX traceable. The compiler rejects sums whose
+  conservative integer bound exceeds exact float32 precision.
+  The [float frontend](RESEARCH.md) can split sequential models across
+  several resolutions. Each stage gets its own input picture.
 
 ## How the arithmetic works
 
@@ -93,7 +97,7 @@ Each channel occupies a tile with a one-cell border. Four luma positions
 and two chroma planes carry different images. Motion offsets are even in
 luma coordinates so a shift preserves the six lanes. A padding mask clears
 the border after activations to keep bias from leaking into the next layer.
-The [writer](spatial_avc.py) schedules independent tiles together, drops dead
+The [writer](torch264/spatial_avc.py) schedules independent tiles together, drops dead
 instructions, and copies live tiles together if the 16-picture buffer fills.
 The tile canvas is limited to 1024 × 248 cells, with tile dimensions rounded
 up to multiples of eight after adding the border. Compilation can still fail

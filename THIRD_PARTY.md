@@ -20,6 +20,11 @@ their own terms.
   media, weights or generated model files are included. Check the applicable
   terms before redistributing any of them.
 
+* The optional MobileNetV2 experiment loads [torchvision weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v2.html)
+  trained on ImageNet and [scikit-image samples](https://scikit-image.org/docs/stable/api/skimage.data.html).
+  Check the model, dataset and individual image terms before reuse.
+  The repository includes neither the weights nor the images.
+
 ## External software
 
 | Component | Use | License |
@@ -27,6 +32,9 @@ their own terms.
 | [PyTorch](https://github.com/pytorch/pytorch/blob/v2.10.0/LICENSE) | Training, FX tracing and verification | BSD-3-Clause and bundled notices |
 | [NumPy](https://github.com/numpy/numpy/blob/v2.3.5/LICENSE.txt) | Array operations | BSD-3-Clause and bundled notices |
 | [FFmpeg](https://ffmpeg.org/legal.html) | External decoder process | LGPL or GPL, depending on build |
+| [ONNX](https://github.com/onnx/onnx/blob/main/LICENSE) | Optional model import | Apache-2.0 |
+| [torchvision](https://github.com/pytorch/vision/blob/main/LICENSE) | Optional MobileNetV2 | BSD-3-Clause |
+| [scikit-image](https://github.com/scikit-image/scikit-image/blob/main/LICENSE.txt) | Optional sample loader | BSD and bundled notices |
 | [libva](https://github.com/intel/libva/blob/master/COPYING) | Optional VA-API runtime | MIT-style |
 
 Install these separately. Codec patent rights and device drivers have their own terms.

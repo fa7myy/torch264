@@ -1,6 +1,6 @@
 # A trained image classifier on H.264
 
-The [post-training quantizer](quantize.py) converted a floating-point
+The [post-training quantizer](torch264/quantize.py) converted a floating-point
 depthwise-separable network to byte arithmetic. The [spatial compiler](SPATIAL.md)
 ran its eight convolutional layers on the Intel H.264 decoder. The optimized
 program reached **48.93 images/s at 96.38% accuracy** for 8 × 8 handwritten
@@ -74,12 +74,11 @@ Pass `--require-energy` to stop if no usable sensor is available.
 ## Convert a float checkpoint
 
 Load a trained float32 CPU `nn.Sequential` in evaluation mode. The converter
-accepts nested sequential stacks of shape-preserving 1 × 1 and 3 × 3 convolutions,
+accepts nested sequential stacks of stride-one or stride-two 1 × 1 and 3 × 3 convolutions,
 including grouped or depthwise layers, optional frozen BatchNorm2d and ReLU or
 ReLU6. Every hidden convolution needs an activation. The last convolution can
-emit signed scores. Residual graphs require an explicitly quantized model for
-the [FX frontend](spatial.py). Pooling, striding and general floating-point
-operators are outside the automatic converter.
+emit signed scores. The [compiler guide](RESEARCH.md) covers 2×2 max pooling,
+identity shortcuts and hybrid execution.
 
 ```python
 from pathlib import Path
@@ -98,7 +97,7 @@ print(q.decode(maps).mean((2, 3)).argmax(1), labels[:6])
 ```
 
 For another supported network, use `q = quantize(model.eval(), calibration)`
-from `quantize.py`. Supply nonnegative representative float32 CPU NCHW
+with `from torch264 import quantize`. Supply nonnegative representative float32 CPU NCHW
 images. The converter folds batch normalization, estimates per-channel
 activation scales, incorporates input scales into grouped filters and searches
 power-of-two divisors and clipping thresholds for minimum layer output error.
@@ -127,3 +126,11 @@ python measure_digits.py "$d/digits.zip" "$d/mobile.pt" --vaapi --json "$d/speed
 
 Omit `--vaapi` for software decoding. Exact training results can vary with
 the CPU and PyTorch build. See [data credits](THIRD_PARTY.md).
+
+## Decoder-aware fine-tuning
+
+Run `python finetune_digits.py --vaapi` after the demo. Omit `--vaapi` for
+software decoding. Three epochs on the training split improved test accuracy
+from 1,732 to 1,737 correct out of 1,797 (96.66%). The stream grew from 189
+to 193 pictures and from 4,137 to 4,169 tile operations. All decoded test
+maps on Intel matched the training model exactly. This was one seeded run.

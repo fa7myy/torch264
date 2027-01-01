@@ -28,6 +28,7 @@ class Tests(unittest.TestCase):
         for hw in [False, True] if os.getenv('VAAPI') == '1' else [False]:
             out = decode(program, data, hw)
             np.testing.assert_array_equal(out, expected)
+            torch.testing.assert_close(program(x,hardware=hw),model(x),atol=0,rtol=0)
         return out[-1]
 
     def test_per_step_clipping(self):

@@ -1,7 +1,6 @@
 """Run compiled PyTorch layers through FFmpeg and check integer outputs."""
 import argparse
 import statistics
-import subprocess
 import time
 
 import numpy as np
@@ -9,7 +8,7 @@ import torch
 from torch import nn
 
 from codec import SIDE
-from compiler import compile_model, DEPTH
+from torch264.compiler import compile_model, DEPTH, decode
 
 
 def network(depth, layers=2):
@@ -32,32 +31,6 @@ def network(depth, layers=2):
             net.insert(-2, layer)
             net.insert(-2, nn.Hardtanh(0, 2**depth-1))
     return net.eval()
-
-
-def decode(program, data, hardware, final_only=False):
-    opts = ['-threads', '4']
-    filters = []
-    if final_only:
-        filters.append(f'select=eq(mod(n\\,{len(program.ops)+2})\\,{len(program.ops)+1})')
-    if hardware:
-        opts = ['-hwaccel', 'vaapi', '-hwaccel_device', '/dev/dri/renderD128',
-                '-hwaccel_output_format', 'vaapi']
-        filters += ['hwdownload', 'format=nv12' if program.depth == 8 else 'format=p010le']
-        # On Intel iHD 26.1.5, long runs dropping 32 of 33 VA surfaces
-        # before synchronizing can fail. Read back before discarding instead.
-        if final_only and len(program.ops) > 3:
-            filters.append(filters.pop(0))
-    stream = 'h264' if program.target == 'avc' else 'hevc'
-    cmd = ['ffmpeg', '-v', 'error', '-xerror', *opts, '-f', stream, '-i', '-']
-    if filters:
-        cmd += ['-vf', ','.join(filters)]
-    raw = subprocess.check_output(cmd + ['-fps_mode', 'passthrough', '-f', 'rawvideo', '-'],
-                                  input=data)
-    planes = np.frombuffer(raw, np.uint8 if program.depth == 8 else np.uint16)
-    planes = planes.reshape(-1, SIDE*3//2, SIDE)[:, :SIDE]
-    if hardware and program.depth == 10:
-        planes = planes >> 6
-    return planes
 
 
 def timed(fn, repeats, batch=1):

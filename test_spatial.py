@@ -105,7 +105,7 @@ class SpatialTests(unittest.TestCase):
             nn.Sequential(layer),
             nn.Sequential(layer, nn.ReLU()),
             nn.Sequential(nn.Conv2d(3, 1, 3, stride=2), nn.ReLU6()),
-            nn.Sequential(nn.MaxPool2d(2)),
+            nn.Sequential(nn.MaxPool2d(2, stride=1)),
         ):
             with self.assertRaises(ValueError):
                 compile_spatial(model, x.shape)

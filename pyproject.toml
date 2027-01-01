@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torch264"
+version = "0.2.0"
+description = "Compile and verify small PyTorch networks on video decoders"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.10,<3", "numpy>=2,<3"]
+
+[project.optional-dependencies]
+onnx = ["onnx>=1.17,<2"]
+mobile = ["torchvision>=0.25", "scikit-image>=0.26"]
+
+[project.scripts]
+torch264 = "torch264.__main__:main"
+
+[tool.setuptools]
+packages = ["torch264"]
